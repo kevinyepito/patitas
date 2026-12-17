@@ -51,3 +51,39 @@ En `bitacora.md` se documentan los diagramas de referencias, los casos borde y e
 ## Estado
 
 Versión académica v0.1: cubre los MiniRetos 1 al 4.
+
+# Patitas — Motor clínico v0.2
+
+Motor de historiales y recepción para la clínica veterinaria Patitas.
+
+El proyecto implementa estructuras de datos desde cero y las integra en una simulación de la mañana de atención.
+
+## Requisitos
+
+- Node.js
+- Git
+
+No se requieren dependencias externas.
+
+## Estructura
+
+```text
+patitas-motor/
+├── src/
+│   ├── Nodo.js
+│   ├── ListaEnlazada.js
+│   ├── RegistroClinico.js
+│   ├── Cola.js
+│   ├── Recepcion.js
+│   ├── Pila.js
+│   ├── Editor.js
+│   ├── reporte.js
+│   └── simulacion.js
+├── pruebas/
+│   ├── nodos.js
+│   ├── lista.js
+│   ├── correcciones.js
+│   ├── cola.js
+│   └── editor.js
+├── bitacora.md
+└── README.md

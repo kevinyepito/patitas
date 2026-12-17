@@ -219,3 +219,130 @@ La última vacunación se consulta mediante `buscar`, sin acceder por índices.
 | 2 | `feat: implementar lista enlazada con inserciones` |
 | 3 | `feat: agregar búsqueda inserción y eliminación` |
 | 4 | `feat: integrar registro clínico y reporte v0.1` |
+
+
+---
+
+# Bitácora: documentación de los MiniRetos 5 al 8
+
+Abre tu archivo `bitacora.md`, conserva todo lo que ya escribiste de los MiniRetos 1 al 4 y agrega al final estas secciones.
+
+### MiniReto 5: cola FIFO
+
+```markdown
+## MiniReto 5: cola FIFO
+
+La cola utiliza nodos y dos referencias: frente y final.
+
+Después de encolar a Lola, Toby y Mía:
+
+frente                         final
+  |                              |
+  v                              v
+[Lola] -> [Toby] -> [Mía] -> null
+
+Después de desencolar una vez:
+
+frente                final
+  |                     |
+  v                     v
+[Toby] -> [Mía] -> null
+
+Desencolar devuelve a Lola. Si la cola queda vacía, frente y final vuelven a null.
+
+### Complejidades
+
+| Operación | Cola enlazada | Arreglo |
+|---|---|---|
+| Encolar | O(1) | O(1) amortizado con push |
+| Desencolar | O(1) | O(n) con shift |
+| Ver frente | O(1) | O(1) |
+| Consultar tamaño | O(1) | O(1) |
+| Consultar si está vacía | O(1) | O(1) |
+
+Se compararon ambas implementaciones con 100.000 turnos usando console.time.
+
+La cola enlazada realiza el desencolado cambiando la referencia frente. En cambio, shift() debe desplazar los elementos restantes del arreglo, por eso su operación es O(n).
+
+Los tiempos exactos dependen del equipo y de la ejecución de Node.js.
+
+## MiniReto 6: recepción con prioridad
+
+Se utilizan dos colas FIFO: una para urgencias y otra para consultas generales.
+
+La recepción siempre atiende primero las urgencias, respetando el orden de llegada dentro de cada tipo.
+
+### Cálculo manual
+
+Cada atención dura 20 minutos y solo se atienden mascotas que ya llegaron.
+
+| Orden | Mascota | Tipo | Llegada | Inicio | Espera |
+|---|---|---|---|---|---|
+| 1 | Toby | General | 08:00 | 08:00 | 0 min |
+| 2 | Luna | Urgencia | 08:10 | 08:20 | 10 min |
+| 3 | Kira | Urgencia | 08:25 | 08:40 | 15 min |
+| 4 | Rocky | Urgencia | 09:00 | 09:00 | 0 min |
+| 5 | Max | General | 08:05 | 09:20 | 75 min |
+| 6 | Simón | General | 08:20 | 09:40 | 80 min |
+| 7 | Nala | General | 08:40 | 10:00 | 80 min |
+
+Promedio de urgencias:
+
+(10 + 15 + 0) / 3 = 8,33 minutos.
+
+Promedio de generales:
+
+(0 + 75 + 80 + 80) / 4 = 58,75 minutos.
+
+## MiniReto 7: pila y editor
+
+La pila se implementó con un arreglo utilizando push() y pop(), porque ambas operaciones trabajan sobre el último elemento.
+
+### Complejidades
+
+| Operación | Complejidad |
+|---|---|
+| apilar | O(1) amortizado |
+| desapilar | O(1) |
+| verTope | O(1) |
+| estaVacia | O(1) |
+| tamanio | O(1) |
+
+### Traza de deshacer y rehacer
+
+Las pilas se muestran desde la base hasta el tope.
+
+| Paso | Acción | Historial | Deshacer | Rehacer |
+|---|---|---|---|---|
+| 1 | Agregar A | A | Agregar A | Vacía |
+| 2 | Agregar B | A, B | Agregar A, Agregar B | Vacía |
+| 3 | Eliminar A | B | Agregar A, Agregar B, Eliminar A | Vacía |
+| 4 | Deshacer | A, B | Agregar A, Agregar B | Eliminar A |
+| 5 | Deshacer | A | Agregar A | Eliminar A, Agregar B |
+| 6 | Rehacer | A, B | Agregar A, Agregar B | Eliminar A |
+| 7 | Agregar C | A, B, C | Agregar A, Agregar B, Agregar C | Vacía |
+| 8 | Rehacer | A, B, C | Agregar A, Agregar B, Agregar C | Vacía |
+
+Al realizar una acción nueva después de deshacer, se limpia la pila de rehacer. Por eso el último rehacer no produce cambios.
+
+## MiniReto 8: integración del motor v0.2
+
+Se integraron las colas, las pilas, las listas enlazadas, el registro clínico y el editor.
+
+Se simuló un error al registrar la atención de Luna en el historial de Toby. El editor deshizo esa acción y luego guardó la atención en el historial correcto.
+
+También se comprobó que llamar al siguiente turno con la sala vacía devuelve null sin producir errores.
+
+### Tabla de estructuras
+
+| Estructura | Principio | Uso en Patitas | Complejidad principal |
+|---|---|---|---|
+| Nodo | Enlace secuencial | Conectar atenciones | Acceder al siguiente O(1) |
+| ListaEnlazada | Secuencial | Historial clínico | Agregar al inicio/final O(1); buscar O(n) |
+| RegistroClinico | Asociación por Map | Relacionar mascotas e historiales | Consulta promedio O(1) |
+| Cola | FIFO | Turnos de recepción | Encolar y desencolar O(1) |
+| Recepcion | FIFO con prioridad | Atender urgencias primero | Registrar y llamar O(1) |
+| Pila | LIFO | Guardar acciones | Apilar y desapilar O(1) amortizado |
+| Editor | Acciones reversibles | Deshacer y rehacer registros | O(n) en el peor caso por búsqueda en listas |
+
+La simulación terminó con las siete atenciones registradas en los historiales correctos.
