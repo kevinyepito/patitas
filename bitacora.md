@@ -346,3 +346,83 @@ También se comprobó que llamar al siguiente turno con la sala vacía devuelve 
 | Editor | Acciones reversibles | Deshacer y rehacer registros | O(n) en el peor caso por búsqueda en listas |
 
 La simulación terminó con las siete atenciones registradas en los historiales correctos.
+
+## MiniReto 11: recursividad en listas enlazadas
+
+Se implementaron versiones recursivas de tamaño, costo total y búsqueda, además de impresión inversa.
+
+### Diseño de las funciones
+
+| Función | Caso base | Reducción | Combinación |
+|---|---|---|---|
+| tamanioRecursivo | nodo null: 0 | siguiente nodo | 1 + resultado |
+| costoTotalRecursivo | nodo null: 0 | siguiente nodo | costo + resultado |
+| buscarRecursivo | nodo null: null | siguiente nodo | devuelve el primer resultado |
+| imprimirAlReves | nodo null: retornar | siguiente nodo | imprime al regresar |
+
+### Complejidades
+
+| Operación | Iterativa tiempo | Iterativa memoria | Recursiva tiempo | Recursiva memoria |
+|---|---|---|---|---|
+| Contar nodos | O(n) | O(1) | O(n) | O(n) |
+| Sumar costos | O(n) | O(1) | O(n) | O(n) |
+| Buscar | O(n) | O(1) | O(n) | O(n) |
+| Imprimir al revés | O(n) | O(n) si usa estructura auxiliar | O(n) | O(n) |
+
+La versión recursiva utiliza la pila de llamadas para recordar las operaciones pendientes. En imprimirAlReves, la impresión sucede después de regresar de la llamada recursiva, por eso los datos aparecen desde el último nodo hasta el primero.
+
+### Prueba de 100.000 nodos
+
+La versión iterativa pudo contar los 100.000 nodos. La versión recursiva produjo un RangeError: Maximum call stack size exceeded.
+
+Esto ocurre porque cada llamada recursiva ocupa espacio en la pila de llamadas. Su memoria es O(n), y JavaScript tiene un límite de profundidad de llamadas.
+
+### Decisión para el motor
+
+- Contar nodos: conservar la versión iterativa, porque evita desbordamientos.
+- Sumar costos: conservar la versión iterativa por su menor consumo de memoria.
+- Buscar: conservar la versión iterativa para listas grandes.
+- Imprimir al revés: mantener la versión recursiva como ejercicio de recursividad, teniendo en cuenta su límite de profundidad.
+
+## Resumen de los 12 MiniRetos
+
+| MiniReto | Construcción | Decisión técnica |
+|---|---|---|
+| 1 | Nodo | Unidad básica para conectar datos. |
+| 2 | Lista enlazada | Permite agregar atenciones al inicio y al final. |
+| 3 | Búsqueda y eliminación | Permite corregir historiales. |
+| 4 | Registro clínico | Relaciona mascotas con sus historiales. |
+| 5 | Cola FIFO | Atiende turnos en orden de llegada. |
+| 6 | Recepción prioritaria | Separa urgencias y consultas generales. |
+| 7 | Pila y editor | Permite deshacer y rehacer acciones. |
+| 8 | Integración v0.2 | Conecta recepción, editor e historiales. |
+| 9 | Catálogo recursivo | Recorre categorías de profundidad variable. |
+| 10 | Búsqueda y facturación | Encuentra servicios, rutas y paquetes. |
+| 11 | Recursividad en listas | Compara versiones iterativas y recursivas. |
+| 12 | Integración v1.0 | Reúne las estructuras en una demostración final. |
+
+## Decisiones finales
+
+Se utilizaron listas enlazadas para los historiales porque permiten agregar elementos al final en O(1).
+
+Se utilizaron colas para la recepción porque respetan el orden FIFO. Dos colas independientes permiten dar prioridad a las urgencias.
+
+Se utilizaron pilas para deshacer y rehacer porque siguen el principio LIFO.
+
+Se utilizó recursividad para recorrer el catálogo porque sus categorías pueden tener diferentes niveles de profundidad.
+
+En las operaciones sobre listas grandes se conservaron las versiones iterativas cuando ofrecen menor consumo de memoria y evitan desbordamientos de la pila de llamadas.
+
+## Resultado final
+
+Patitas v1.0 integra las estructuras de datos desarrolladas durante los 12 MiniRetos.
+
+El motor permite gestionar historiales, organizar la recepción, priorizar urgencias, corregir registros y consultar servicios mediante un catálogo jerárquico.
+
+La demostración principal se ejecuta con:
+
+node demo.js
+
+Las pruebas generales se ejecutan con:
+
+node pruebas/todo.js

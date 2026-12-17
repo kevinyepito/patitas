@@ -127,6 +127,67 @@ class ListaEnlazada {
         actual.siguiente = null;
         return actual.dato;
     }
+
+    // Cuenta los nodos recursivamente.
+    tamanioRecursivo() {
+        const contar = nodo => {
+            if (nodo === null) {
+                return 0;
+            }
+
+            return 1 + contar(nodo.siguiente);
+        };
+
+        return contar(this.cabeza);
+    }
+
+    // Suma los costos de las atenciones recursivamente.
+    costoTotalRecursivo() {
+        const sumar = nodo => {
+            if (nodo === null) {
+                return 0;
+            }
+
+            const costo = Number(
+                nodo.dato.costo ?? nodo.dato.precio ?? 0
+            );
+
+            return costo + sumar(nodo.siguiente);
+        };
+
+        return sumar(this.cabeza);
+    }
+
+    // Busca un dato mediante una condición.
+    buscarRecursivo(condicion) {
+        const buscar = nodo => {
+            if (nodo === null) {
+                return null;
+            }
+
+            if (condicion(nodo.dato)) {
+                return nodo.dato;
+            }
+
+            return buscar(nodo.siguiente);
+        };
+
+        return buscar(this.cabeza);
+    }
+
+    // Imprime los datos desde el último hasta el primero.
+    imprimirAlReves() {
+        const imprimir = nodo => {
+            if (nodo === null) {
+                return;
+            }
+
+            imprimir(nodo.siguiente);
+            console.log(nodo.dato);
+        };
+
+        imprimir(this.cabeza);
+    }
 }
 
 module.exports = ListaEnlazada;
