@@ -98,9 +98,92 @@ function profundidad(categoria) {
     return 1 + mayorProfundidad;
 }
 
+// Busca un servicio y se detiene cuando lo encuentra.
+function buscarServicio(categoria, nombre) {
+    for (const servicio of categoria.servicios) {
+        if (servicio.nombre === nombre) {
+            return servicio;
+        }
+    }
+
+    for (const subcategoria of categoria.subcategorias) {
+        const resultado = buscarServicio(subcategoria, nombre);
+
+        if (resultado !== null) {
+            return resultado;
+        }
+    }
+
+    return null;
+}
+
+// Devuelve la ruta completa hasta un servicio.
+function rutaDeServicio(categoria, nombre) {
+    for (const servicio of categoria.servicios) {
+        if (servicio.nombre === nombre) {
+            return [categoria.nombre, servicio.nombre];
+        }
+    }
+
+    for (const subcategoria of categoria.subcategorias) {
+        const ruta = rutaDeServicio(subcategoria, nombre);
+
+        if (ruta !== null) {
+            return [categoria.nombre, ...ruta];
+        }
+    }
+
+    return null;
+}
+
+// Suma los precios de todos los servicios sin aplicar descuentos.
+function sumarServicios(categoria) {
+    let total = 0;
+
+    for (const servicio of categoria.servicios) {
+        total += servicio.precio;
+    }
+
+    for (const subcategoria of categoria.subcategorias) {
+        total += sumarServicios(subcategoria);
+    }
+
+    return total;
+}
+
+// Aplica el descuento una sola vez al total.
+function precioPaquete(categoria) {
+    const total = sumarServicios(categoria);
+
+    return total * 0.90;
+}
+
+// Busca servicios cuyo precio esté dentro del rango.
+function serviciosEnRango(categoria, min, max) {
+    let encontrados = [];
+
+    for (const servicio of categoria.servicios) {
+        if (servicio.precio >= min && servicio.precio <= max) {
+            encontrados.push(servicio);
+        }
+    }
+
+    for (const subcategoria of categoria.subcategorias) {
+        encontrados = encontrados.concat(
+            serviciosEnRango(subcategoria, min, max)
+        );
+    }
+
+    return encontrados;
+}
+
 module.exports = {
     catalogo,
     contarServicios,
     listarCatalogo,
-    profundidad
+    profundidad,
+    buscarServicio,
+    rutaDeServicio,
+    precioPaquete,
+    serviciosEnRango
 };
