@@ -1,12 +1,16 @@
 const {
     catalogo,
+    contarServicios,
     listarCatalogo,
+    profundidad,
     buscarServicio,
     rutaDeServicio,
-    precioPaquete
+    sumarServicios,
+    precioPaquete,
+    serviciosEnRango
 } = require("./src/dominio/catalogo");
 
-const Editor = require("./src/Editor");
+const Editor = require("./src/dominio/Editor");
 
 console.log("\n==================================");
 console.log(" PATITAS - MOTOR CLÍNICO v1.0");
